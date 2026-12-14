@@ -36,15 +36,54 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 /* Schriftgrößen (Basis: 16px). Text und Haupttitel wachsen stufenlos mit der Fensterbreite. */
-/* Grundfarben für die Seite */
+/* Grundfarben, die in beiden Farbschemata gleich sind */
+/* Farbpalette für das helle Farbschema (Standard) */
+/* Farbpalette für das dunkle Farbschema */
+/* Die Werte werden in frame.scss je nach Farbschema als CSS-Variablen gesetzt. Sass-Farbfunktionen wie darken() lassen
+   sich auf diese Variablen daher nicht anwenden. */
 /* Farbgebung Header / Branding */
 /* Farbgebung Navigationsbereich */
 /* Farbgebung Metanavigation */
 /* Farbgebung Footer-Bereich */
 /* Größenangaben */
+:root {
+  color-scheme: light;
+  --color-contentbg: #fff;
+  --color-contentfg: #1f2a30;
+  --color-leadfg: #44525a;
+  --color-mutedfg: #5f6b73;
+  --color-lightborder: #dde3e6;
+  --color-darkborder: #888;
+  --color-sidebarbg: #f0f0f0;
+  --color-link: #087587;
+  --color-link-alt: #054a56;
+  --color-accent: #087587;
+  --color-accent-hover: #054a56;
+  --color-accent-contrast: #fff;
+  --color-lightshadow: #f4f6f7;
+  --color-alertbg: #ffebcd; }
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-contentbg: #0c1a24;
+    --color-contentfg: #d5dee3;
+    --color-leadfg: #b3c0c7;
+    --color-mutedfg: #94a4ad;
+    --color-lightborder: #263a48;
+    --color-darkborder: #6b7d88;
+    --color-sidebarbg: #172a37;
+    --color-link: #45c1d4;
+    --color-link-alt: #8adfeb;
+    --color-accent: #087587;
+    --color-accent-hover: #065b69;
+    --color-accent-contrast: #fff;
+    --color-lightshadow: #142530;
+    --color-alertbg: #3a2f14; } }
+
 body {
-  background-color: #fff;
-  color: #1f2a30;
+  background-color: var(--color-contentbg);
+  color: var(--color-contentfg);
   margin: 0;
   padding: 0; }
 
@@ -107,8 +146,8 @@ footer a:hover {
   text-decoration: none; }
 
 main {
-  background-color: #fff;
-  color: #1f2a30;
+  background-color: var(--color-contentbg);
+  color: var(--color-contentfg);
   overflow: auto;
   min-height: 500px;
   padding-top: 3rem !important;

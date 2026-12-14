@@ -80,7 +80,11 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 /* Schriftgrößen (Basis: 16px). Text und Haupttitel wachsen stufenlos mit der Fensterbreite. */
-/* Grundfarben für die Seite */
+/* Grundfarben, die in beiden Farbschemata gleich sind */
+/* Farbpalette für das helle Farbschema (Standard) */
+/* Farbpalette für das dunkle Farbschema */
+/* Die Werte werden in frame.scss je nach Farbschema als CSS-Variablen gesetzt. Sass-Farbfunktionen wie darken() lassen
+   sich auf diese Variablen daher nicht anwenden. */
 /* Farbgebung Header / Branding */
 /* Farbgebung Navigationsbereich */
 /* Farbgebung Metanavigation */
@@ -140,16 +144,30 @@ sup, sub {
 
 hr {
   border: none;
-  border-top: solid #dde3e6 1px;
+  border-top: solid var(--color-lightborder) 1px;
   margin: 2.5em 0; }
+
+/* Ornament als Trenner zwischen den Artikeln einer Übersicht */
+hr.ornament {
+  background: url("../img/ornament.png") no-repeat center;
+  background-size: contain;
+  border: none;
+  clear: both;
+  height: 36px;
+  margin: 2rem 0 3.5rem 0; }
+
+.articlelist .articlefooter {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0; }
 
 a {
   text-decoration: none;
-  color: #087587;
+  color: var(--color-link);
   transition: color .2s ease-in-out, background-color .2s ease-in-out; }
 
 a:hover {
-  color: #054b57; }
+  color: var(--color-link-alt); }
 
 a:focus-visible {
   outline: solid #0a94a9 2px;
@@ -162,7 +180,7 @@ h2.articletitle a {
   color: inherit; }
 
 h2.articletitle a:hover {
-  color: #087587; }
+  color: var(--color-link); }
 
 /* Lesefreundliche Zeilenlänge; Banner und große Bilder dürfen die volle Breite nutzen */
 main h1, main h2, main h3, main h4, main h5, main h6,
@@ -202,12 +220,12 @@ textarea.form-control {
   font-size: 1rem; }
 
 code, tt {
-  background-color: #f4f6f7;
+  background-color: var(--color-lightshadow);
   border-radius: 3px;
   padding: 0.12em 0.35em; }
 
 pre {
-  background-color: #f4f6f7;
+  background-color: var(--color-lightshadow);
   line-height: 1.5;
   margin: 1.75em 0;
   overflow-x: auto;
@@ -227,8 +245,8 @@ kbd {
   white-space: nowrap; }
 
 kbd kbd {
-  background-color: #f4f6f7;
-  border: solid #dde3e6 1px;
+  background-color: var(--color-lightshadow);
+  border: solid var(--color-lightborder) 1px;
   border-bottom-width: 2px;
   border-radius: 3px;
   font-family: Fira Mono, Monaco, Menlo, DejaVu Sans Mono, Droid Sans Mono, Consolas, monospace;
@@ -236,7 +254,7 @@ kbd kbd {
   padding: 0.08em 0.4em; }
 
 .footnotes {
-  color: #5f6b73;
+  color: var(--color-mutedfg);
   font-size: 0.9375rem; }
 
 .visuallyhidden {
@@ -252,14 +270,14 @@ kbd kbd {
 /* </editor-fold> */
 div.shadow,
 li.odd {
-  background-color: #f0f0f0; }
+  background-color: var(--color-sidebarbg); }
 
 ul.nobullets {
   list-style: none;
   padding: 0; }
 
 .date {
-  color: #5f6b73;
+  color: var(--color-mutedfg);
   font-variant-numeric: tabular-nums; }
 
 footer .date {
@@ -274,7 +292,7 @@ ol.comments {
 ul.comments > li,
 ol.comments > li {
   background: none;
-  border-bottom: solid #dde3e6 1px;
+  border-bottom: solid var(--color-lightborder) 1px;
   margin: 0;
   padding: 1.5em 0; }
 
@@ -306,7 +324,7 @@ ol.comments li h3 {
 
 ul.comments li a.number,
 ol.comments li a.number {
-  color: #5f6b73;
+  color: var(--color-mutedfg);
   float: left;
   font-variant-numeric: tabular-nums;
   text-decoration: none; }
@@ -321,13 +339,17 @@ ol.comments li a.number {
 
 .articlefooter {
   font-size: 0.9375rem;
-  border-bottom: solid #dde3e6 1px;
+  border-bottom: solid var(--color-lightborder) 1px;
   padding-top: 1em;
   padding-bottom: 2.5em;
-  color: #5f6b73;
+  color: var(--color-mutedfg);
   margin-bottom: 3rem;
   line-height: 1.5;
   clear: both; }
+
+main .articlefooter p,
+main .articlefooter li {
+  hyphens: manual; }
 
 .articlefooter p {
   margin: 0 0 0.35em 0; }
@@ -336,7 +358,7 @@ div.details {
   font-size: 0.875rem;
   line-height: 1.45;
   clear: both;
-  color: #5f6b73; }
+  color: var(--color-mutedfg); }
 
 div.details p {
   margin: 0; }
@@ -353,7 +375,7 @@ ul.taglist li {
   margin: 0; }
 
 ul.taglist li a {
-  background-color: #f4f6f7;
+  background-color: var(--color-lightshadow);
   border-radius: 0.25em;
   display: inline-block;
   margin: 0.15em 0;
@@ -361,22 +383,22 @@ ul.taglist li a {
   text-decoration: none; }
 
 ul.taglist li a:hover {
-  background-color: #dde3e6; }
+  background-color: var(--color-lightborder); }
 
 p.readmore {
   font-weight: 600;
   text-align: left; }
 
 div.lead {
-  color: #44525a;
+  color: var(--color-leadfg);
   font-size: 1.15em;
   line-height: 1.5;
   margin-bottom: 1.6em; }
 
 .alert {
-  background-color: blanchedalmond;
+  background-color: var(--color-alertbg);
   padding: 0.25em 0.5em;
-  border: solid #dde3e6 1px;
+  border: solid var(--color-lightborder) 1px;
   border-radius: 0.25em;
   margin: 1em 0; }
 
@@ -384,7 +406,7 @@ div.lead {
   padding: 0.25em 0; }
 
 div.sidebar {
-  background: #f0f0f0;
+  background: var(--color-sidebarbg);
   padding: 1rem 1.25rem;
   font-size: 1rem;
   margin: 1.75em 0; }
@@ -431,12 +453,12 @@ article > .figurecontainer {
 
 .figurecontainer .caption {
   box-sizing: border-box;
-  color: #5f6b73;
+  color: var(--color-mutedfg);
   font-size: 0.9375rem;
   line-height: 1.45;
   width: 100%;
   padding: 0.5em 0.75em;
-  border-bottom: solid #dde3e6 1px; }
+  border-bottom: solid var(--color-lightborder) 1px; }
 
 .figurecontainer .attribution {
   box-sizing: border-box;
@@ -510,7 +532,7 @@ blockquote.blockquote p {
   margin: 0; }
 
 blockquote.twitter-tweet {
-  background: #f0f0f0;
+  background: var(--color-sidebarbg);
   max-width: 600px;
   margin: 0 auto;
   padding: 0.001rem 1rem 1rem 1rem;
@@ -558,7 +580,7 @@ div.slideshow div.attribution {
   padding: 0.25em 0.5em; }
 
 div.slideshow div.caption {
-  color: #5f6b73;
+  color: var(--color-mutedfg);
   font-size: 0.9375rem;
   line-height: 1.45;
   padding: 0.5em 0.75em; }
@@ -588,8 +610,8 @@ div.download a.download {
 /* <editor-fold desc="Forms"> */
 .captcha {
   display: inline-block;
-  background: #f4f6f7;
-  border: solid #dde3e6 1px;
+  background: var(--color-lightshadow);
+  border: solid var(--color-lightborder) 1px;
   border-radius: 3px;
   width: 12em;
   height: 4em;
@@ -599,8 +621,8 @@ div.download a.download {
 
 .captcha span.checkbox {
   display: inline-block;
-  background: white;
-  border: solid #888 1px;
+  background: var(--color-contentbg);
+  border: solid var(--color-darkborder) 1px;
   border-radius: 3px;
   width: 2em;
   height: 2em;
@@ -613,7 +635,7 @@ div.download a.download {
   visibility: hidden; }
 
 .captcha span.checkbox:hover {
-  background: #087587; }
+  background: var(--color-accent); }
 
 .captcha span.checkbox:hover span {
   visibility: visible; }
@@ -652,15 +674,15 @@ div.form-group div.column {
   padding: .3rem .5rem;
   font-size: 1rem;
   line-height: 1.5rem;
-  color: #1f2a30;
-  background-color: #fff;
-  border: 1px solid #dde3e6;
+  color: var(--color-contentfg);
+  background-color: var(--color-contentbg);
+  border: 1px solid var(--color-lightborder);
   border-radius: .25rem;
   transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out; }
 
 .form-control:focus {
   outline: 0;
-  box-shadow: 0 0 4px 1px #0b9fb7; }
+  box-shadow: 0 0 4px 1px #0a94a9; }
 
 .button {
   box-sizing: border-box;
@@ -669,17 +691,17 @@ div.form-group div.column {
   padding: .3em 1em;
   font-size: 1rem;
   line-height: 1.5em;
-  border: 1px solid #07606f;
+  border: 1px solid var(--color-accent-hover);
   border-radius: .25em;
-  background-color: #087587;
-  color: white;
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
   cursor: pointer;
   transition: border-color .2s ease-in-out, background-color .2s ease-in-out; }
 
 .button:hover,
 .button:focus {
-  border: 1px solid #054b57;
-  background-color: #054b57; }
+  border: 1px solid var(--color-accent-hover);
+  background-color: var(--color-accent-hover); }
 
 .button-small {
   font-size: 0.875rem; }

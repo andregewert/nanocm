@@ -19,6 +19,24 @@
 
 @import 'vars.scss';
 
+@mixin color-properties($colors) {
+    @each $name, $value in $colors {
+        --color-#{$name}: #{$value};
+    }
+}
+
+:root {
+    color-scheme: light;
+    @include color-properties($colors-light);
+}
+
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        @include color-properties($colors-dark);
+    }
+}
+
 body {
     background-color: $color-contentbg;
     color: $color-contentfg;

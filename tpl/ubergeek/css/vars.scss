@@ -32,21 +32,62 @@ $font-size-h4:              1.125rem;
 $font-size-small:           0.9375rem;
 $font-size-tiny:            0.875rem;
 
-/* Grundfarben für die Seite */
+/* Grundfarben, die in beiden Farbschemata gleich sind */
 $color-pagebg:              #02111b;
-$color-contentbg:           #fff;
-$color-contentfg:           #1f2a30;
-$color-leadfg:              #44525a;
-$color-mutedfg:             #5f6b73;
-$color-lightborder:         #dde3e6;
-$color-darkborder:          #888;
-$color-sidebarbg:           #f0f0f0;
 $color-brand:               #0a94a9;
-$color-link:                #087587;
-$color-link-alt:            darken($color-link, 10%);
-$color-accent:              $color-link;
-$color-accent-contrast:     white;
-$color-lightshadow:         #f4f6f7;
+
+/* Farbpalette für das helle Farbschema (Standard) */
+$colors-light: (
+    'contentbg':            #fff,
+    'contentfg':            #1f2a30,
+    'leadfg':               #44525a,
+    'mutedfg':              #5f6b73,
+    'lightborder':          #dde3e6,
+    'darkborder':           #888,
+    'sidebarbg':            #f0f0f0,
+    'link':                 #087587,
+    'link-alt':             #054a56,
+    'accent':               #087587,
+    'accent-hover':         #054a56,
+    'accent-contrast':      #fff,
+    'lightshadow':          #f4f6f7,
+    'alertbg':              #ffebcd
+);
+
+/* Farbpalette für das dunkle Farbschema */
+$colors-dark: (
+    'contentbg':            #0c1a24,
+    'contentfg':            #d5dee3,
+    'leadfg':               #b3c0c7,
+    'mutedfg':              #94a4ad,
+    'lightborder':          #263a48,
+    'darkborder':           #6b7d88,
+    'sidebarbg':            #172a37,
+    'link':                 #45c1d4,
+    'link-alt':             #8adfeb,
+    'accent':               #087587,
+    'accent-hover':         #065b69,
+    'accent-contrast':      #fff,
+    'lightshadow':          #142530,
+    'alertbg':              #3a2f14
+);
+
+/* Die Werte werden in frame.scss je nach Farbschema als CSS-Variablen gesetzt. Sass-Farbfunktionen wie darken() lassen
+   sich auf diese Variablen daher nicht anwenden. */
+$color-contentbg:           var(--color-contentbg);
+$color-contentfg:           var(--color-contentfg);
+$color-leadfg:              var(--color-leadfg);
+$color-mutedfg:             var(--color-mutedfg);
+$color-lightborder:         var(--color-lightborder);
+$color-darkborder:          var(--color-darkborder);
+$color-sidebarbg:           var(--color-sidebarbg);
+$color-link:                var(--color-link);
+$color-link-alt:            var(--color-link-alt);
+$color-accent:              var(--color-accent);
+$color-accent-hover:        var(--color-accent-hover);
+$color-accent-contrast:     var(--color-accent-contrast);
+$color-lightshadow:         var(--color-lightshadow);
+$color-alertbg:             var(--color-alertbg);
 
 /* Farbgebung Header / Branding */
 $color-headerbg:            $color-pagebg;

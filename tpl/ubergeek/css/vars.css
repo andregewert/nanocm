@@ -18,7 +18,11 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 /* Schriftgrößen (Basis: 16px). Text und Haupttitel wachsen stufenlos mit der Fensterbreite. */
-/* Grundfarben für die Seite */
+/* Grundfarben, die in beiden Farbschemata gleich sind */
+/* Farbpalette für das helle Farbschema (Standard) */
+/* Farbpalette für das dunkle Farbschema */
+/* Die Werte werden in frame.scss je nach Farbschema als CSS-Variablen gesetzt. Sass-Farbfunktionen wie darken() lassen
+   sich auf diese Variablen daher nicht anwenden. */
 /* Farbgebung Header / Branding */
 /* Farbgebung Navigationsbereich */
 /* Farbgebung Metanavigation */

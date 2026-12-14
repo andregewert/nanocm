@@ -148,6 +148,22 @@ hr {
     margin: 2.5em 0;
 }
 
+/* Ornament als Trenner zwischen den Artikeln einer Übersicht */
+hr.ornament {
+    background: url("../img/ornament.png") no-repeat center;
+    background-size: contain;
+    border: none;
+    clear: both;
+    height: 36px;
+    margin: 2rem 0 3.5rem 0;
+}
+
+.articlelist .articlefooter {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
 a {
     text-decoration: none;
     color: $color-link;
@@ -379,6 +395,11 @@ ol.comments li a.number
     clear: both;
 }
 
+main .articlefooter p,
+main .articlefooter li {
+    hyphens: manual;
+}
+
 .articlefooter p {
     margin: 0 0 0.35em 0;
 }
@@ -433,7 +454,7 @@ div.lead {
 }
 
 .alert {
-    background-color: blanchedalmond;
+    background-color: $color-alertbg;
     padding: 0.25em 0.5em;
     border: solid $color-lightborder 1px;
     border-radius: 0.25em;
@@ -702,7 +723,7 @@ div.download a.download {
 
 .captcha span.checkbox {
     display: inline-block;
-    background: white;
+    background: $color-contentbg;
     border: solid $color-darkborder 1px;
     border-radius: 3px;
     width: 2em;
@@ -775,7 +796,7 @@ div.form-group div.column {
 
 .form-control:focus {
     outline: 0;
-    box-shadow: 0 0 4px 1px lighten($color-accent, 10%);
+    box-shadow: 0 0 4px 1px $color-brand;
 }
 
 .button {
@@ -785,7 +806,7 @@ div.form-group div.column {
     padding: .3em 1em;
     font-size: 1rem;
     line-height: 1.5em;
-    border: 1px solid darken($color-accent, 5%);
+    border: 1px solid $color-accent-hover;
     border-radius: .25em;
     background-color: $color-accent;
     color: $color-accent-contrast;
@@ -795,8 +816,8 @@ div.form-group div.column {
 
 .button:hover,
 .button:focus {
-    border: 1px solid darken($color-accent, 10%);
-    background-color: darken($color-accent, 10%);
+    border: 1px solid $color-accent-hover;
+    background-color: $color-accent-hover;
 }
 
 .button-small {
