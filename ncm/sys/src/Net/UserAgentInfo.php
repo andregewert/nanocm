@@ -93,7 +93,7 @@ class UserAgentInfo {
      */
     public function __construct($uaString = null) {
         if ($uaString == null) {
-            $this->userAgent = $_SERVER['HTTP_USER_AGENT'];
+            $this->userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
         } else {
             $this->userAgent = $uaString;
         }

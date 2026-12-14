@@ -582,7 +582,7 @@ class NanoCm {
     public function createAccessLogEntry(HttpRequest $request) : AccessLogEntry {
 
         $ip = $_SERVER['REMOTE_ADDR'];                  // TODO Sollte aus $request ermittelt werden
-        $useragent = $_SERVER['HTTP_USER_AGENT'];       // TODO Sollte aus $request ermittelt werden
+        $useragent = $_SERVER['HTTP_USER_AGENT'] ?? ''; // TODO Sollte aus $request ermittelt werden
         $enableBrowscap = $this->orm->getSettingValue(Setting::SYSTEM_STATS_ENABLEBROWSCAP) == '1';
         $enableGeolocation = $this->orm->getSettingValue(Setting::SYSTEM_STATS_ENABLEGEOLOCATION) == '1';
         $geolocationservice = new GeolocationService($this->ipCache);

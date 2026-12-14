@@ -329,6 +329,9 @@ class EbookGenerator {
      * @return string Der modifizierte Inhalt
      */
     private function replaceLinkedContents(Document $document, string $content, &$mappedUrls): string {
+        // HiDPI-Varianten werden nicht eingebettet und würden im E-Book ins Leere verweisen
+        $content = preg_replace('/(<img\b[^>]*?)\s+srcset="[^"]*"/i', '$1', $content);
+
         return preg_replace_callback('/((href=\"|src=\")([^\"]+)(\"))/i', function($matches) use ($document, &$mappedUrls) {
             if ($this->isAnchorLink($matches[3])) {
                 return $matches[1];
