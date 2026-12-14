@@ -303,13 +303,13 @@ class MediaManager {
         // Höhe ist variabel
         if ($format->width > 0 && $format->height == 0) {
             $destWidth = $format->width *$scaling;
-            $destHeight = $format->width /$ratio;
+            $destHeight = (int)round($destWidth /$ratio);
         }
 
         // Breite ist variabel
         else if ($format->width == 0 && $format->height > 0) {
             $destHeight = $format->height *$scaling;
-            $destWidth = $format->height *$ratio;
+            $destWidth = (int)round($destHeight *$ratio);
         }
 
         // Ursprungsformat verwenden
