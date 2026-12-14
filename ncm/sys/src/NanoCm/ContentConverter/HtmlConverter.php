@@ -194,7 +194,7 @@ class HtmlConverter {
      */
     private function replaceNamedEntities(string $input) {
         $table = get_html_translation_table(HTML_ENTITIES, ENT_NOQUOTES);
-        unset($table['<'], $table['>']);
+        unset($table['&'], $table['<'], $table['>']);
         return str_replace(array_values($table), array_keys($table), $input);
     }
 
