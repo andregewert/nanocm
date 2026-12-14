@@ -321,7 +321,10 @@ class EbookGenerator {
     }
 
     /**
-     * Versucht, verlinkte Inhalte (CSS-Dateien, andere Inhaltsseiten, Images etc.) zu ersetzen
+     * Versucht, verlinkte Inhalte (CSS-Dateien, Images etc.) zu ersetzen
+     *
+     * Dargestellte Inhalte werden in das E-Book eingebettet. Die Ziele von Textlinks (a-Elemente), beispielsweise die
+     * Originalfassungen von Vorschaubildern, werden dagegen nicht eingebettet, sondern absolut verlinkt.
      *
      * @param Document $document Das E-Book-Dokument
      * @param string $content Der zu modifizierende Inhalt
@@ -332,7 +335,7 @@ class EbookGenerator {
         // HiDPI-Varianten werden nicht eingebettet und würden im E-Book ins Leere verweisen
         $content = preg_replace('/(<img\b[^>]*?)\s+srcset="[^"]*"/i', '$1', $content);
 
-        return preg_replace_callback('/((href=\"|src=\")([^\"]+)(\"))/i', function($matches) use ($document, &$mappedUrls) {
+        return preg_replace_callback('/((<a\s(?:[^>]*?\s)?href=\"|href=\"|src=\")([^\"]+)(\"))/i', function($matches) use ($document, &$mappedUrls) {
             if ($this->isAnchorLink($matches[3])) {
                 return $matches[1];
             }
@@ -343,6 +346,11 @@ class EbookGenerator {
             } else {
                 $sourceUrl = $matches[3];
                 $targetUrl = $matches[3];
+            }
+
+            // Linkziele nicht einbetten
+            if (stripos($matches[2], '<a') === 0) {
+                return $matches[2] . $targetUrl . $matches[4];
             }
 
             $mappedContent = null;
