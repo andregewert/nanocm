@@ -52,49 +52,51 @@
 
         <footer>
             <div class="container">
-                <div class="column-4 nonprint" style="padding-right: 0.25em">
-                    <h1>Neueste Artikel</h1>
-                    <?php if (count(($articles = $this->orm->getLatestArticles(6))) > 0) : ?>
+                <div class="columns nonprint">
+                    <div>
+                        <h2>Neueste Artikel</h2>
+                        <?php if (count(($articles = $this->orm->getLatestArticles(6))) > 0) : ?>
+                            <ul class="nobullets">
+                                <?php foreach ($articles as $article) : ?>
+                                    <li>
+                                        <span class="date"><?php echo $this->htmlEncode($article->publishing_timestamp->format('d.m.')); ?></span>
+                                        <a href="<?php echo $this->htmlConvUrl($article->getArticleUrl()); ?>"><?php echo $this->htmlEncode($article->headline); ?></a>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php else : ?>
+                            <p>Noch keine Artikel</p>
+                        <?php endif; ?>
+                    </div>
+                    <div>
+                        <h2>Kommentare</h2>
+                        <?php if (count(($comments = $this->orm->getLatestComments())) > 0) : ?>
+                            <ul class="nobullets">
+                                <?php foreach ($comments as $comment) : ?>
+                                    <?php $article = $this->orm->getArticleById($comment->article_id); ?>
+                                    <li>
+                                        <span class="date"><?php echo $comment->creation_timestamp->format('d.m.'); ?></span>
+                                        <a href="<?php echo $this->convUrl($article->getCommentUrl($comment)); ?>">
+                                            <?php echo $this->htmlEncode($comment->username); ?>
+                                            zu
+                                            <?php echo $this->htmlEncode($this->orm->getArticleHeadlineById($comment->article_id)); ?>
+                                        </a>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php else : ?>
+                            <p>Noch keine Kommentare</p>
+                        <?php endif; ?>
+                    </div>
+                    <div>
+                        <h2>Woanders</h2>
                         <ul class="nobullets">
-                            <?php foreach ($articles as $article) : ?>
-                                <li>
-                                    <?php echo $this->htmlEncode($article->publishing_timestamp->format('d.m.')); ?>
-                                    <a href="<?php echo $this->htmlConvUrl($article->getArticleUrl()); ?>"><?php echo $this->htmlEncode($article->headline); ?></a>
-                                </li>
-                            <?php endforeach; ?>
+                            <li><a class="extern" href="https://github.com/andregewert">Github</a></li>
+                            <li><a class="extern" href="https://mstdn.social/@agewert">Mastodon</a></li>
                         </ul>
-                    <?php else : ?>
-                        <p>Noch keine Artikel</p>
-                    <?php endif; ?>
+                    </div>
                 </div>
-                <div class="column-4 nonprint" style="padding: 0 0.25em">
-                    <h1>Kommentare</h1>
-                    <?php if (count(($comments = $this->orm->getLatestComments())) > 0) : ?>
-                        <ul class="nobullets">
-                            <?php foreach ($comments as $comment) : ?>
-                                <?php $article = $this->orm->getArticleById($comment->article_id); ?>
-                                <li>
-                                    <?php echo $comment->creation_timestamp->format('d.m.'); ?>
-                                    <a href="<?php echo $this->convUrl($article->getCommentUrl($comment)); ?>">
-                                        <?php echo $this->htmlEncode($comment->username); ?>
-                                        zu
-                                        <?php echo $this->htmlEncode($this->orm->getArticleHeadlineById($comment->article_id)); ?>
-                                    </a>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
-                    <?php else : ?>
-                        <p>Noch keine Kommentare</p>
-                    <?php endif; ?>
-                </div>
-                <div class="column-4 nonprint" style="padding-left: 0.25em">
-                    <h1>Woanders</h1>
-                    <ul class="nobullets">
-                        <li><a class="extern" href="https://github.com/andregewert">Github</a></li>
-                        <li><a class="extern" href="https://mstdn.social/@agewert">Mastodon</a></li>
-                    </ul>
-                </div>
-                <div style="clear: both; text-align: center; padding-top: 3rem">
+                <div class="legal">
                     <p><?php echo $this->htmlEncode($this->ncm->orm->getCopyrightNotice()); ?>&nbsp;&middot;
                         <?php if ($this->ncm->isUserLoggedIn()) : ?>
                             <a href="<?php echo $this->htmlConvUrl('/admin/index.php'); ?>">Verwaltung</a>

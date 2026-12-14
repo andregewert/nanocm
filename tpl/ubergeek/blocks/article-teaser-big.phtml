@@ -15,7 +15,7 @@ $articleText = $this->convertTextWithFullMarkup($articleText);
 ?>
 <?php if ($this->article instanceof \Ubergeek\NanoCm\Article) : ?>
     <article>
-        <h1><a href="<?php echo $this->htmlConvUrl($this->article->getArticleUrl()); ?>"><?php echo $this->htmlEncode($this->article->headline); ?></a></h1>
+        <h2 class="articletitle"><a href="<?php echo $this->htmlConvUrl($this->article->getArticleUrl()); ?>"><?php echo $this->htmlEncode($this->article->headline); ?></a></h2>
 
         <?php if ($format != null && $medium != null) : ?>
         <div class="figurecontainer">
@@ -38,7 +38,7 @@ $articleText = $this->convertTextWithFullMarkup($articleText);
 
         <?php echo $articleText; ?>
         <?php if (strlen($this->article->teaser) > 0) : ?>
-            <p class="readmore"><a class="readmore" href="<?php echo $this->htmlEncode($this->article->getArticleUrl()); ?>">Weiterlesen</a></p>
+            <p class="readmore"><a class="readmore" href="<?php echo $this->htmlConvUrl($this->article->getArticleUrl()); ?>">Weiterlesen</a></p>
         <?php endif; ?>
 
         <div class="articlefooter">

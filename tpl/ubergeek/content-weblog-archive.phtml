@@ -25,8 +25,8 @@ $fmt = datefmt_create(
                 <ul class="nobullets" style="margin-bottom: 1em">
             <?php endif; ?>
             <li>
-                <?php echo $article->publishing_timestamp->format('d.m.Y'); ?>
-                <a href="<?php echo $this->htmlConvUrl($article->getArticleUrl()); ?>"><?php echo $this->htmlEncode($article->headline); ?></a></h2>
+                <span class="date"><?php echo $article->publishing_timestamp->format('d.m.Y'); ?></span>
+                <a href="<?php echo $this->htmlConvUrl($article->getArticleUrl()); ?>"><?php echo $this->htmlEncode($article->headline); ?></a>
             </li>
             <?php
                 $lastMonth = $pubDate->format('m');

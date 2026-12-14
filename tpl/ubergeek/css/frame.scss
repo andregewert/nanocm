@@ -54,11 +54,37 @@ header .brand img {
 footer {
     background-color: $color-footerbg;
     color: $color-footerfg;
+    font-size: 1rem;
     overflow: auto;
-    padding-top: 2em !important;
+    padding-top: 3rem !important;
     background-image: url("../img/astro2-footer.png");
     background-position: right bottom;
     background-repeat: no-repeat;
+}
+
+footer h2 {
+    color: $color-footerfg-headline;
+    font-size: 1.25rem;
+    margin: 0 0 0.75rem 0;
+}
+
+footer ul {
+    margin: 0;
+}
+
+footer li {
+    margin-bottom: 0.35rem;
+}
+
+footer .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    grid-gap: 2rem;
+}
+
+footer .legal {
+    padding: 3rem 0 1rem 0;
+    text-align: center;
 }
 
 footer a {
@@ -75,15 +101,15 @@ main {
     color: $color-contentfg;
     overflow: auto;
     min-height: 500px;
-    padding-top: 2em !important;
-    padding-bottom: 4em !important;
+    padding-top: 3rem !important;
+    padding-bottom: 4rem !important;
 }
 
 header,
 main,
 footer,
 nav.mainnavigation {
-    padding: 0 2rem;
+    padding: 0 $padding-site;
 }
 
 .container {
@@ -131,6 +157,10 @@ nav ul li {
 nav.mainnavigation {
     background-color: $color-navbg;
     color: $color-navfg;
+}
+
+nav.mainnavigation ul {
+    font-size: 1.125rem;
     margin-left: -0.8em;
 }
 
@@ -141,7 +171,6 @@ nav.mainnavigation a {
 nav.mainnavigation ul li a {
     display: block;
     text-decoration: none;
-    font-size: 1.1rem;
     padding: 0.5em 0.8em;
     color: $color-navfg;
     font-family: $font-headlines;

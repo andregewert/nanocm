@@ -57,7 +57,7 @@ if (!empty($this->article->medium_id)) {
                     <?php echo $this->htmlEncode($this->article->publishing_timestamp->format('d.m.Y')); ?>
                 <?php endif; ?>
                 &bullet;
-                <a href="<?php echo $this->htmlConvUrl($this->article->getArticleUrl()); ?>#comments">Kommentieren</a>
+                <a href="<?php echo $this->htmlConvUrl($this->article->getArticleUrl()); ?>#comment">Kommentieren</a>
                 &bullet;
                 <a href="<?php echo $this->htmlConvUrl($this->article->getEbookUrl()); ?>">ePub</a>
             </p>
@@ -81,12 +81,12 @@ if (!empty($this->article->medium_id)) {
             <?php foreach ($this->comments as $comment) : ?>
                 <?php $i++; ?>
                 <li class="<?php echo ($i %2 === 0)? 'even' : 'odd'; ?>">
-                    <h3><a id="comment-<?php echo $comment->id; ?>" href="#comment-<?php echo $comment->id; ?>"><?php echo $i; ?>.</a></h3>
+                    <a class="number" id="comment-<?php echo $comment->id; ?>" href="#comment-<?php echo $comment->id; ?>"><?php echo $i; ?>.</a>
                     <div class="entry">
                         <?php if ($comment->use_gravatar) : ?>
                             <div class="userimg"><img src="<?php echo $this->htmlConvUrl(Util::getGravatarUserImageUrl($comment->email, 50)); ?>" srcset="<?php echo $this->htmlConvUrl(Util::getGravatarUserImageUrl($comment->email, 100)); ?> 2x" alt="" width="50" height="50" loading="lazy"></div>
                         <?php endif; ?>
-                        <h4><?php echo $this->htmlEncode($comment->username . ': ' . $comment->headline); ?></h4>
+                        <h3><?php echo $this->htmlEncode($comment->username . (empty($comment->headline)? '' : ': ' . $comment->headline)); ?></h3>
 
                         <p><?php echo $this->convertTextWithBasicMarkup($comment->content); ?></p>
 

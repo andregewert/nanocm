@@ -6,6 +6,7 @@ $latestArticles = $this->orm->getLatestArticles(8);
 
 <div class="container">
     <?php if (count($latestArticles) > 0) : ?>
+        <h1 class="visuallyhidden"><?php echo $this->htmlEncode($this->getSiteTitle()); ?></h1>
         <?php
             $this->article = array_shift($latestArticles);
             $this->includeUserTemplate('blocks/article-teaser-big.phtml');
