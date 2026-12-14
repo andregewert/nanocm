@@ -154,7 +154,7 @@ hr.ornament {
   border: none;
   clear: both;
   height: 36px;
-  margin: 2rem 0 3.5rem 0; }
+  margin: 2rem 0 4.5rem 0; }
 
 .articlelist .articlefooter {
   border-bottom: none;
@@ -182,7 +182,7 @@ h2.articletitle a {
 h2.articletitle a:hover {
   color: var(--color-link); }
 
-/* Lesefreundliche Zeilenlänge; Banner und große Bilder dürfen die volle Breite nutzen */
+/* Lesefreundliche Zeilenlänge; große Bilder dürfen die volle Breite nutzen */
 main h1, main h2, main h3, main h4, main h5, main h6,
 main p, main ul, main ol, main pre, main hr,
 main blockquote,
@@ -711,7 +711,9 @@ div.form-group div.column {
 
 /* </editor-fold> */
 /* <editor-fold desc="Images"> */
+/* Feste Breite, damit der Platz schon vor dem Laden des Bildes reserviert wird */
 img.banner {
+  width: 700px;
   max-width: 100% !important;
   height: auto !important;
   display: block; }

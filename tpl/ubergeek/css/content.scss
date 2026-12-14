@@ -155,7 +155,7 @@ hr.ornament {
     border: none;
     clear: both;
     height: 36px;
-    margin: 2rem 0 3.5rem 0;
+    margin: 2rem 0 4.5rem 0;
 }
 
 .articlelist .articlefooter {
@@ -191,7 +191,7 @@ h2.articletitle a:hover {
     color: $color-link;
 }
 
-/* Lesefreundliche Zeilenlänge; Banner und große Bilder dürfen die volle Breite nutzen */
+/* Lesefreundliche Zeilenlänge; große Bilder dürfen die volle Breite nutzen */
 main {
     h1, h2, h3, h4, h5, h6,
     p, ul, ol, pre, hr,
@@ -833,7 +833,9 @@ div.form-group div.column {
 
 /* <editor-fold desc="Images"> */
 
+/* Feste Breite, damit der Platz schon vor dem Laden des Bildes reserviert wird */
 img.banner {
+    width: $width-text;
     max-width: 100% !important;
     height: auto !important;
     display: block;
