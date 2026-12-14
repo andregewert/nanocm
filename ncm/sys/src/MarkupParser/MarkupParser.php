@@ -100,6 +100,14 @@ class MarkupParser {
      */
     protected $links = array();
 
+    /**
+     * Fertiger HTML-Code aller vorab extrahierten Codeblöcke
+     * @var string[]
+     * @see extractCodeBlocks
+     * @see restoreCodeBlocks
+     */
+    protected $codeBlocks = array();
+
     // </editor-fold>
 
 
@@ -114,6 +122,13 @@ class MarkupParser {
     public function parse(string $input) : string {
         $output = "";
 
+        // Zeilenumbrüche vereinheitlichen und intern als Platzhalter genutzte Steuerzeichen entfernen
+        $input = str_replace(array("\r\n", "\r"), "\n", $input);
+        $input = str_replace(array("\x02", "\x03"), '', $input);
+
+        // Codeblöcke extrahieren, damit ihr Inhalt von allen weiteren Ersetzungen unberührt bleibt
+        $input = $this->extractCodeBlocks($input);
+
         // Absolute HTTP/HTTPS-Links extrahieren
         $this->extractAbsoluteLinks($input);
 
@@ -125,7 +140,6 @@ class MarkupParser {
 
         // Basis-Formatierung
         $input = trim($input);
-        $input = str_replace(array("\r\n", "\r"), "\n", $input);
 
         // HTML-Sonderzeichen kodieren
         $input = htmlspecialchars($input, ENT_HTML5 | ENT_COMPAT);
@@ -147,6 +161,9 @@ class MarkupParser {
 
         // Fußnotenverzeichnis erstellen
         $output .= $this->createFootnotes();
+
+        // Codeblöcke wieder einsetzen
+        $output = $this->restoreCodeBlocks($output);
 
         return $output;
     }
@@ -180,6 +197,36 @@ class MarkupParser {
 
 
     // <editor-fold desc="Internal methods">
+
+    /**
+     * Extrahiert alle mit ``` umschlossenen Codeblöcke und ersetzt sie durch Platzhalter.
+     * Der Inhalt der Codeblöcke wird nicht weiter interpretiert, sondern nur HTML-kodiert.
+     * @param string $input Der ungeparste Ausgangstext (mit vereinheitlichten Zeilenumbrüchen)
+     * @return string Der Markup-Text mit Platzhaltern anstelle der Codeblöcke
+     * @see restoreCodeBlocks
+     */
+    protected function extractCodeBlocks(string $input) : string {
+        $this->codeBlocks = array();
+        return preg_replace_callback('/^```([^`\n]*)\n(.*?)```[ \t]*$/ms', function($matches) {
+            $language = htmlspecialchars(trim($matches[1]), ENT_HTML5 | ENT_COMPAT);
+            $code = htmlspecialchars($matches[2], ENT_HTML5 | ENT_COMPAT);
+            $class = ($language !== '')? " class=\"$language\"" : '';
+            $this->codeBlocks[] = "<pre><code$class>$code</code></pre>";
+            return "\n\n\x02" . (count($this->codeBlocks) - 1) . "\x03\n\n";
+        }, $input);
+    }
+
+    /**
+     * Ersetzt die Platzhalter für Codeblöcke durch den zugehörigen HTML-Code
+     * @param string $input Geparster Text mit Platzhaltern
+     * @return string Text mit eingesetzten Codeblöcken
+     * @see extractCodeBlocks
+     */
+    protected function restoreCodeBlocks(string $input) : string {
+        return preg_replace_callback('/<\x02(\d+)\x03>/', function($matches) {
+            return $this->codeBlocks[(int)$matches[1]];
+        }, $input);
+    }
 
     /**
      * Versucht, alle absoluten HTTP-/HTTPS-Links im Ausgangstext zu finden und sammelt sie in einer internen Property
@@ -306,18 +353,6 @@ class MarkupParser {
             return "<div class=\"sidebar sidebar_left\"><p>" . $matches[2] . "</p></div>";
         }, $input);
 
-        // Code block
-        $input = preg_replace_callback("/^\<p\>```(.*?)\<br\>(.*)```\<\/p\>$/ims", function($matches) {
-            $matches[2] = preg_replace('(\<p\>|\<br\>)', "\n", $matches[2]);
-            $matches[2] = preg_replace('(\<\/p\>)', "", $matches[2]);
-
-            if (strlen($matches[1]) > 0) {
-                return "<pre><code class=\"$matches[1]\">$matches[2]</code></pre>";
-            } else {
-                return "<pre><code>$matches[2]</code></pre>";
-            }
-        }, $input);
-
         return $input;
     }
 
@@ -343,6 +378,11 @@ class MarkupParser {
             $output = "<h$level>" . htmlentities($matches[2]) . "</h$level>\n";
         }
 
+        // Platzhalter für Codeblöcke; als Pseudo-Tag bleibt er bei der Ersetzung von Abkürzungen unangetastet
+        elseif (preg_match('/^\x02\d+\x03$/', trim($input)) === 1) {
+            $output = '<' . trim($input) . ">\n";
+        }
+
         // Horizontal Rule
         elseif (preg_match("/^[\-\*\_]{3,}$/im", $input) === 1) {
             $output = "<hr>\n";
@@ -356,7 +396,7 @@ class MarkupParser {
             $output .= $this->parseInlineElements(
                 preg_replace("/^(&gt; )/ims", "", $input)
             );
-            $output .= "</p></blockquote>";
+            $output .= "</p></blockquote>\n";
         }
 
         // Einfache Listen
@@ -392,15 +432,44 @@ class MarkupParser {
     /**
      * Parst Inline-Elemente innerhalb eines Inhaltsblocks und fügt entsprechenden HTML-Code ein.
      * Diese Methode sollte nicht direkt genutzt werden, sondern immer durch parseBlock() aufgerufen werden.
+     *
+     * Inline-Code, Bilder, Link-Ziele und ausgeschriebene URLs werden vor der Ersetzung der Formatierungszeichen durch
+     * Platzhalter ersetzt, damit darin enthaltene Sonderzeichen (bspw. Unterstriche) erhalten bleiben.
      * @param string $input Der bereits vorgeparste Inhaltsblock
      * @return string Inhaltsblock mit durch HTML-Code ersetztes Markup
      */
     protected function parseInlineElements(string $input) : string {
+        $protected = array();
+        $protect = function(string $html) use (&$protected) : string {
+            $protected[] = $html;
+            return "\x02" . (count($protected) - 1) . "\x03";
+        };
+
+        // Inline-Code
+        $input = preg_replace_callback('/(?<!`)`([^`]+)`(?!`)/', function($matches) use ($protect) {
+            $code = $this->useMarkdownStyleLinebreaks? $matches[1] : str_replace("\n", '<br>', $matches[1]);
+            return $protect("<code>$code</code>");
+        }, $input);
+
+        // Inline images
+        $input = preg_replace_callback('/\!\[([^\]]*)\]\(([^\) ]*)\s*(\&quot;(.*)\&quot;)?\)/i', function($matches) use ($protect) {
+            $title = $matches[4] ?? '';
+            return $protect("<img src=\"$matches[2]\" alt=\"$matches[1]\" title=\"$title\">");
+        }, $input);
+
+        // Links ersetzen
+        $input = $this->parseInlineLinks($input, $protect);
+
+        // Ausgeschriebene URLs; das letzte Zeichen bleibt außen vor, damit abschließende Satz- und Formatierungszeichen
+        // nicht zur URL gezählt werden
+        $input = preg_replace_callback('~(https?://|www\.)([^\s\[\]\x02\x03]+)(?=[a-z0-9/])~i', function($matches) use ($protect) {
+            return $matches[1] . $protect($matches[2]);
+        }, $input);
+
         $input = preg_replace('/\*\*(.+?)\*\*/i', "<strong>$1</strong>", $input);
         $input = preg_replace('/\*(.+?)\*/i', "<em>$1</em>", $input);
         $input = preg_replace('/\_(.+?)\_/i', "<u>$1</u>", $input);
         $input = preg_replace('/~(.+?)~/i', "<del>$1</del>", $input);
-        $input = preg_replace('/(^|[^`])\`([^`]+?)\`($|[^`])/is', "$1<code>$2</code>$3", $input);
         $input = preg_replace('/\$(.+?)\$/i', "<var>$1</var>", $input);
         $input = preg_replace('/\^(.+?)\^/i', "<sup>$1</sup>", $input);
         $input = preg_replace('/\|(.+?)\|/i', "<span class=\"smallcaps\">$1</span>", $input);
@@ -430,11 +499,12 @@ class MarkupParser {
         $input = preg_replace('/\.\.\./i', "&hellip;", $input);
         $input = preg_replace('/\\\ /i', "&nbsp;", $input);
 
-        // Inline images
-        $input = preg_replace('/\!\[([^\]]*)\]\(([^\) ]*)\s*(\&quot;(.*)\&quot;)?\)/i', "<img src=\"$2\" alt=\"$1\" title=\"$4\">", $input);
-
-        // Links ersetzen
-        $input = $this->parseInlineLinks($input);
+        // Platzhalter wieder auflösen (bspw. in Link-Titeln können sie verschachtelt sein)
+        do {
+            $input = preg_replace_callback('/\x02(\d+)\x03/', function($matches) use (&$protected) {
+                return $protected[(int)$matches[1]];
+            }, $input, -1, $count);
+        } while ($count > 0);
 
         return $input;
     }
@@ -444,29 +514,31 @@ class MarkupParser {
      *
      * Der Aufruf dieser Methode sollte immer indirekt bzw. parseBlock() erfolgen. Ob tatsächlich HTML-Links generiert
      * werden oder nur (bei Nutzung von Markdown-Syntax) die URLs durch Labels ersetzt werden, ist konfigurierbar.
+     * Das Label bleibt im Text stehen und kann somit weitere Formatierungen enthalten.
      * @param string $input Der bereits vorgeparste Inhaltsblock
-     * @return string Inhaltsblock mit durch HTML-Code ersetzten Links
+     * @param callable $protect Ersetzt den übergebenen HTML-Code durch einen Platzhalter
+     * @return string Inhaltsblock mit durch Platzhalter ersetzten Links
      * @see enableLinks
      */
-    protected function parseInlineLinks(string $input) : string {
+    protected function parseInlineLinks(string $input, callable $protect) : string {
         $pattern = '/\[([^\]]+)\]\(([^\s\)]+)(\s+(\&quot\;)?([^\)]+?)(\&quot\;)?)?\)/i';
         if ($this->enableLinks) {
-            $input = preg_replace_callback($pattern, function($matches) {
+            $input = preg_replace_callback($pattern, function($matches) use ($protect) {
                 $external = $this->isLinkExternal($matches[2]);
                 if (count($matches) > 5 && strlen($matches[5]) > 0) {
                     $o = "<a href=\"$matches[2]\" title=\"" . trim($matches[5]) . "\"";
                     if ($external) {
                         $o .= " target=\"_blank\"";
                     }
-                    $o .= ">$matches[1]</a>";
+                    $o .= '>';
                 } else {
                     $o = "<a href=\"$matches[2]\"";
                     if ($external) {
                         $o .= " target=\"_blank\"";
                     }
-                    $o .= ">$matches[1]</a>";
+                    $o .= '>';
                 }
-                return $o;
+                return $protect($o) . $matches[1] . $protect('</a>');
             }, $input);
         } else {
             // Wenn Verlinkung deaktiviert ist, müssen dennoch benannte Links durch das Label ersetzt werden
