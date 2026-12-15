@@ -182,6 +182,21 @@ h2.articletitle a {
 h2.articletitle a:hover {
   color: var(--color-link); }
 
+/* Datum und Links unter der Überschrift */
+.articlemeta {
+  color: var(--color-mutedfg);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin: -0.35em 0 1em 0; }
+
+main .articlemeta a {
+  color: inherit;
+  text-decoration-color: var(--color-darkborder); }
+
+main .articlemeta a:hover {
+  color: var(--color-link);
+  text-decoration-color: currentColor; }
+
 /* Lesefreundliche Zeilenlänge; große Bilder dürfen die volle Breite nutzen */
 main h1, main h2, main h3, main h4, main h5, main h6,
 main p, main ul, main ol, main pre, main hr,
@@ -347,12 +362,9 @@ ol.comments li a.number {
   line-height: 1.5;
   clear: both; }
 
-main .articlefooter p,
+main .articlemeta,
 main .articlefooter li {
   hyphens: manual; }
-
-.articlefooter p {
-  margin: 0 0 0.35em 0; }
 
 div.details {
   font-size: 0.875rem;
@@ -367,7 +379,7 @@ ul.taglist {
   font-size: 0.875rem;
   list-style: none;
   padding: 0;
-  margin: 0.75em 0 0 0;
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4em; }

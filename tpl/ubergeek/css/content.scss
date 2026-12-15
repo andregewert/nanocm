@@ -191,6 +191,24 @@ h2.articletitle a:hover {
     color: $color-link;
 }
 
+/* Datum und Links unter der Überschrift */
+.articlemeta {
+    color: $color-mutedfg;
+    font-size: $font-size-small;
+    line-height: 1.5;
+    margin: -0.35em 0 1em 0;
+}
+
+main .articlemeta a {
+    color: inherit;
+    text-decoration-color: $color-darkborder;
+}
+
+main .articlemeta a:hover {
+    color: $color-link;
+    text-decoration-color: currentColor;
+}
+
 /* Lesefreundliche Zeilenlänge; große Bilder dürfen die volle Breite nutzen */
 main {
     h1, h2, h3, h4, h5, h6,
@@ -395,13 +413,9 @@ ol.comments li a.number
     clear: both;
 }
 
-main .articlefooter p,
+main .articlemeta,
 main .articlefooter li {
     hyphens: manual;
-}
-
-.articlefooter p {
-    margin: 0 0 0.35em 0;
 }
 
 div.details {
@@ -419,7 +433,7 @@ ul.taglist {
     font-size: $font-size-tiny;
     list-style: none;
     padding: 0;
-    margin: 0.75em 0 0 0;
+    margin: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4em;
