@@ -147,13 +147,14 @@ hr {
   border-top: solid var(--color-lightborder) 1px;
   margin: 2.5em 0; }
 
-/* Ornament als Trenner zwischen den Artikeln einer Übersicht */
+/* Ornament als Trenner zwischen den Artikeln einer Übersicht; als Maske, damit es die Linkfarbe annimmt */
 hr.ornament {
-  background: url("../img/ornament.png") no-repeat center;
-  background-size: contain;
+  background-color: var(--color-link);
+  -webkit-mask: url("../img/ornament.svg") no-repeat center/contain;
+  mask: url("../img/ornament.svg") no-repeat center/contain;
   border: none;
   clear: both;
-  height: 36px;
+  height: 44px;
   margin: 2rem 0 4.5rem 0; }
 
 .articlelist .articlefooter {
@@ -181,6 +182,25 @@ h2.articletitle a {
 
 h2.articletitle a:hover {
   color: var(--color-link); }
+
+/* Illustration auf der Fehlerseite */
+.errorpage .illustration {
+  color: var(--color-link);
+  display: block;
+  height: auto;
+  margin: 0 0 2rem 0;
+  max-width: 700px;
+  width: 100%; }
+  .errorpage .illustration .code {
+    fill: currentColor;
+    font-family: "Oswald", sans-serif;
+    font-size: 300px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    opacity: 0.12; }
+  .errorpage .illustration .cover,
+  .errorpage .illustration .detail {
+    fill: var(--color-contentbg); }
 
 /* Datum und Links unter der Überschrift */
 .articlemeta {

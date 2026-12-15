@@ -1,5 +1,60 @@
-<div class="container spacing">
-    <h1>Seite nicht gefunden!</h1>
-    <p>Die angeforderte Seite wurde nicht gefunden.</p>
-    <p><a href="<?php echo $this->htmlConvUrl('/'); ?>">Zur&uuml;ck zur Startseite</a></p>
+<?php /* @var $this \Ubergeek\NanoCm\Module\AbstractModule */ ?>
+<div class="container errorpage">
+    <svg class="illustration" viewBox="0 -18 700 306" aria-hidden="true" focusable="false">
+        <text class="code" x="359" y="262" text-anchor="middle">404</text>
+
+        <!-- Sterne -->
+        <g fill="currentColor">
+            <path d="M96 52l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/>
+            <path d="M622 196l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/>
+            <path d="M560 40l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+            <path d="M58 218l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+            <g opacity=".6">
+                <circle cx="30" cy="120" r="2.5"/><circle cx="150" cy="22" r="2"/><circle cx="168" cy="276" r="2.5"/>
+                <circle cx="482" cy="18" r="2.5"/><circle cx="664" cy="92" r="2.5"/><circle cx="540" cy="276" r="2"/>
+                <circle cx="250" cy="34" r="2"/><circle cx="676" cy="268" r="2"/>
+            </g>
+        </g>
+
+        <!-- Satellit -->
+        <g transform="translate(350 162) rotate(-16)" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+            <!-- Abreissendes Signal -->
+            <g fill="none">
+                <path d="M-22 -116A31 31 0 0 1 22 -116"/>
+                <path d="M-36 -130A51 51 0 0 1 36 -130" opacity=".55" stroke-dasharray="16 11"/>
+                <path d="M-50 -144A71 71 0 0 1 50 -144" opacity=".3" stroke-dasharray="7 15"/>
+            </g>
+
+            <!-- Solarpaneele -->
+            <path d="M-50 0H50" stroke-width="8"/>
+            <g>
+                <rect class="cover" x="50" y="-29" width="120" height="58" rx="4"/>
+                <path d="M50 -29H90V0H50ZM90 0H130V29H90ZM130 -29H170V0H130Z" fill="currentColor" fill-opacity=".2" stroke="none"/>
+                <path d="M90 -29V29M130 -29V29M50 0H170" stroke-width="3"/>
+            </g>
+            <g transform="scale(-1 1)">
+                <rect class="cover" x="50" y="-29" width="120" height="58" rx="4"/>
+                <path d="M50 -29H90V0H50ZM90 0H130V29H90ZM130 -29H170V0H130Z" fill="currentColor" fill-opacity=".2" stroke="none"/>
+                <path d="M90 -29V29M130 -29V29M50 0H170" stroke-width="3"/>
+            </g>
+
+            <!-- Antenne und Korpus -->
+            <path d="M0 -38V-62" stroke-width="6"/>
+            <path d="M-34 -84A34 25 0 0 0 34 -84Z" fill="currentColor"/>
+            <path d="M0 -84V-98"/>
+            <circle cx="0" cy="-101" r="3" fill="currentColor"/>
+            <rect x="-31" y="-37" width="62" height="74" rx="7" fill="currentColor"/>
+            <g class="detail" stroke="none">
+                <circle cx="0" cy="-10" r="13"/>
+                <rect x="-18" y="13" width="36" height="5" rx="2.5"/>
+                <rect x="-18" y="23" width="22" height="5" rx="2.5"/>
+            </g>
+            <circle cx="0" cy="-10" r="6" fill="currentColor" stroke="none"/>
+        </g>
+    </svg>
+
+    <h1>Seite nicht gefunden</h1>
+    <p>Unter dieser Adresse ist leider kein Signal zu empfangen. Vielleicht wurde die Seite verschoben,
+        oder in der Adresse steckt ein Tippfehler.</p>
+    <p><a class="readmore" href="<?php echo $this->htmlConvUrl('/'); ?>">Zur&uuml;ck zur Startseite</a></p>
 </div>
