@@ -367,18 +367,18 @@ ul.taglist {
   font-size: 0.875rem;
   list-style: none;
   padding: 0;
-  margin: 0;
-  display: inline; }
+  margin: 0.75em 0 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em; }
 
 ul.taglist li {
-  display: inline;
   margin: 0; }
 
 ul.taglist li a {
   background-color: var(--color-lightshadow);
   border-radius: 0.25em;
-  display: inline-block;
-  margin: 0.15em 0;
+  display: block;
   padding: 0.1em 0.65em;
   text-decoration: none; }
 

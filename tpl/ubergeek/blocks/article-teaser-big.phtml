@@ -49,8 +49,7 @@ $articleText = $this->convertTextWithFullMarkup($articleText);
                 <a href="<?php echo $this->htmlConvUrl($this->article->getEbookUrl()); ?>">ePub</a>
             </p>
             <?php if (is_array($this->article->tags) && count($this->article->tags) > 0) : ?>
-                Schlagworte:
-                <ul class="taglist">
+                <ul class="taglist" aria-label="Schlagworte">
                     <?php foreach ($this->article->tags as $tag) : ?>
                         <li><a href="<?php echo $this->htmlConvUrl($this->article->getTagSearchUrl($tag)); ?>"><?php echo $this->htmlEncode($tag); ?></a></li>
                     <?php endforeach; ?>
