@@ -507,6 +507,12 @@ article > .figurecontainer {
     max-width: 100%;
 }
 
+.figurecontainer.wide {
+    display: block;
+    margin: 0;
+    max-width: $width-text;
+}
+
 .imgcontainer {
     word-wrap: break-word;
     width: inherit;
@@ -578,6 +584,7 @@ div.album .controls p {
 
 .video-preview {
     margin: 1.75em 0;
+    max-width: $width-text;
     position: relative;
 }
 
@@ -589,6 +596,10 @@ div.album .controls p {
     max-width: 100%;
     height: auto;
     display: block;
+}
+
+.video-preview a img:not(.overlay) {
+    width: 100%;
 }
 
 .video-preview a img.overlay {
@@ -617,7 +628,7 @@ blockquote.blockquote p {
 
 blockquote.twitter-tweet {
     background: $color-sidebarbg;
-    max-width: 600px;
+    max-width: $width-text;
     margin: 0 auto;
     padding: 0.001rem 1rem 1rem 1rem;
     box-sizing: border-box;
@@ -629,13 +640,9 @@ div.slideshow {
 }
 
 div.slideshow div.image img {
+    display: block;
     height: auto;
-    max-width: 100%;
-}
-
-div.slideshow div.frame {
-    max-width: 600px;
-    margin: 0 auto;
+    width: 100%;
 }
 
 div.slideshow div.frame a {
@@ -843,6 +850,8 @@ img.banner {
 
 img.thumb {
     display: block;
+    height: auto;
+    max-width: 100%;
 }
 
 a.thumb {
@@ -881,6 +890,11 @@ a.imglink {
 }
 
 @media screen and (max-width: 640px) {
+    /* Neben dem Vorschaubild genügend Platz für den Text lassen */
+    a.thumb {
+        max-width: 40%;
+    }
+
     div.sidebar_left,
     div.sidebar_right {
         float: none;

@@ -6,9 +6,12 @@ use Ubergeek\NanoCm\Module\TemplateRenderer\TemplateRenderer;
 /* @var $options ImagePluginOptions */
 $medium = $options->medium;
 $format = $options->previewImageFormat;
+
+// Große Formate füllen die Inhaltsspalte, kleinere behalten ihre Breite
+$isWide = $format->width >= 600;
 ?>
 <figure>
-    <div class="figurecontainer" style="max-width: <?php echo $format->width; ?>px">
+    <div class="figurecontainer<?php if ($isWide) echo ' wide'; ?>"<?php if (!$isWide) echo " style=\"max-width: {$format->width}px\""; ?>>
         <div class="imgcontainer">
             <a href="<?php echo $this->htmlConvUrl($this->getImageUrl($medium, 'original')); ?>" data-lightbox="preview" data-title="<?php echo $this->htmlEncode($medium->title); ?>">
                 <img loading="lazy" src="<?php echo $this->htmlConvUrl($this->getImageUrl($medium, $format->key)); ?>"
