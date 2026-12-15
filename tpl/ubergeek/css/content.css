@@ -398,8 +398,22 @@ ul.taglist li a:hover {
   background-color: var(--color-lightborder); }
 
 p.readmore {
-  font-weight: 600;
   text-align: left; }
+
+main a.readmore {
+  border: solid var(--color-link) 1px;
+  border-radius: 0.25em;
+  display: inline-block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 0.3em 1em;
+  text-decoration: none; }
+
+main a.readmore:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast); }
 
 div.lead {
   color: var(--color-leadfg);

@@ -456,8 +456,24 @@ ul.taglist li a:hover {
 }
 
 p.readmore {
-    font-weight: $font-weight-bold;
     text-align: left;
+}
+
+main a.readmore {
+    border: solid $color-link 1px;
+    border-radius: 0.25em;
+    display: inline-block;
+    font-size: $font-size-small;
+    font-weight: $font-weight-bold;
+    line-height: 1.5;
+    padding: 0.3em 1em;
+    text-decoration: none;
+}
+
+main a.readmore:hover {
+    background-color: $color-accent;
+    border-color: $color-accent;
+    color: $color-accent-contrast;
 }
 
 div.lead {
