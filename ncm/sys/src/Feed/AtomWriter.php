@@ -38,11 +38,11 @@ class AtomWriter implements FeedWriterInterface  {
      */
     public function writeFeed(Feed $feed): string {
         $xml = new \SimpleXMLElement("<?xml version=\"1.0\" encoding=\"utf-8\" ?><feed xmlns=\"http://www.w3.org/2005/Atom\"></feed>");
-        $xml->addChild('title', $feed->title);
+        $this->addTextNode($xml, 'title', $feed->title);
         if (!empty($feed->subtitle)) {
-            $xml->addChild('subtitle', $feed->subtitle);
+            $this->addTextNode($xml, 'subtitle', $feed->subtitle);
         }
-        $xml->addChild('id', $feed->id);
+        $this->addTextNode($xml, 'id', $feed->id);
         if ($feed->updated instanceof \DateTime) {
             $xml->addChild('updated', $feed->updated->format('c'));
         } else {
@@ -72,7 +72,7 @@ class AtomWriter implements FeedWriterInterface  {
         if (is_array($feed->categories)) {
             foreach ($feed->categories as $category) {
                 $node = $xml->addChild('category');
-                $node->addAttribute('term', htmlspecialchars($category));
+                $node->addAttribute('term', $category);
             }
         }
 
@@ -81,13 +81,27 @@ class AtomWriter implements FeedWriterInterface  {
 
     // <editor-fold desc="Internal methods">
 
+    /**
+     * Fügt einen Textknoten hinzu und kodiert dabei den Inhalt
+     *
+     * Im Gegensatz zu addAttribute() kodiert SimpleXMLElement::addChild() kaufmännische Und-Zeichen nicht selbstständig.
+     *
+     * @param \SimpleXMLElement $parentNode Übergeordneter Knoten
+     * @param string $name Name des neuen Knotens
+     * @param string|null $text Unkodierter Textinhalt
+     * @return \SimpleXMLElement Der neue Knoten
+     */
+    private function addTextNode(\SimpleXMLElement $parentNode, string $name, ?string $text): \SimpleXMLElement {
+        return $parentNode->addChild($name, htmlspecialchars((string)$text, ENT_NOQUOTES | ENT_XML1, 'UTF-8'));
+    }
+
     private function createEntryNode(\SimpleXMLElement $parentNode, Entry $entry) {
 
         /* @var $entryNode \SimpleXMLElement */
         /* @var $node \SimpleXMLElement */
         $entryNode = $parentNode->addChild('entry');
-        $entryNode->addChild('id', $entry->id);
-        $entryNode->addChild('title', $entry->title);
+        $this->addTextNode($entryNode, 'id', $entry->id);
+        $this->addTextNode($entryNode, 'title', $entry->title);
         if ($entry->published instanceof \DateTime) {
             $entryNode->addChild('published', $entry->published->format('c'));
         }
@@ -97,7 +111,7 @@ class AtomWriter implements FeedWriterInterface  {
 
         // Summary
         if (!empty($entry->summary)) {
-            $node = $entryNode->addChild('summary', htmlspecialchars($entry->summary));
+            $node = $this->addTextNode($entryNode, 'summary', $entry->summary);
             $node->addAttribute('type', $entry->contentType);
         }
         
@@ -105,7 +119,7 @@ class AtomWriter implements FeedWriterInterface  {
         if (is_array($entry->categories)) {
             foreach ($entry->categories as $category) {
                 $node = $entryNode->addChild('category');
-                $node->addAttribute('term', htmlspecialchars($category));
+                $node->addAttribute('term', $category);
             }
         }
 
@@ -129,11 +143,11 @@ class AtomWriter implements FeedWriterInterface  {
         }
 
         if (!empty($entry->rights)) {
-            $entryNode->addChild('rights', $entry->rights);
+            $this->addTextNode($entryNode, 'rights', $entry->rights);
         }
 
         // Content
-        $node = $entryNode->addChild('content', htmlspecialchars($entry->content));
+        $node = $this->addTextNode($entryNode, 'content', $entry->content);
         $node->addAttribute('type', $entry->contentType);
     }
 
@@ -158,12 +172,12 @@ class AtomWriter implements FeedWriterInterface  {
     private function createPersonNode(\SimpleXMLElement $parentNode, string $name, Person $person) {
         /* @var $node \SimpleXMLElement */
         $node = $parentNode->addChild($name);
-        $node->addChild('name', $person->name);
+        $this->addTextNode($node, 'name', $person->name);
         if (!empty($person->email)) {
-            $node->addChild('email', $person->email);
+            $this->addTextNode($node, 'email', $person->email);
         }
         if (!empty($person->uri)) {
-            $node->addChild('uri', $person->uri);
+            $this->addTextNode($node, 'uri', $person->uri);
         }
     }
 

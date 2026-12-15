@@ -182,7 +182,7 @@ class FeedGenerator
                 $entry->published = $comment->creation_timestamp;
                 $entry->author = new Person();
                 $entry->author->name = $comment->username;
-                $entry->summary = $comment->username . ' zu ' . $article->headline;
+                $entry->summary = htmlspecialchars($comment->username . ' zu ' . $article->headline);
                 $entry->content = $this->module->convertTextWithBasicMarkup($comment->content, Constants::FORMAT_HTML);
                 $entry->contentType = 'html';
                 $feed->entries[] = $entry;
