@@ -520,6 +520,26 @@ div.lead {
     padding: 0.25em 0;
 }
 
+/* Cookie-Hinweis: schwebt am unteren Rand, bündig mit der Textspalte */
+#div_privacy {
+    bottom: 2em;
+    left: $padding-site;
+    position: fixed;
+    right: $padding-site;
+    z-index: 100;
+
+    .alert {
+        box-shadow: 0 0.25em 1em rgba(0, 0, 0, 0.25);
+        box-sizing: border-box;
+        margin: 0;
+        max-width: $width-text;
+    }
+
+    p {
+        margin: 0.5em;
+    }
+}
+
 div.sidebar {
     background: $color_sidebarbg;
     padding: 1rem 1.25rem;

@@ -451,6 +451,21 @@ div.lead {
 .alert .message {
   padding: 0.25em 0; }
 
+/* Cookie-Hinweis: schwebt am unteren Rand, bündig mit der Textspalte */
+#div_privacy {
+  bottom: 2em;
+  left: clamp(1rem, 4vw, 2rem);
+  position: fixed;
+  right: clamp(1rem, 4vw, 2rem);
+  z-index: 100; }
+  #div_privacy .alert {
+    box-shadow: 0 0.25em 1em rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+    margin: 0;
+    max-width: 700px; }
+  #div_privacy p {
+    margin: 0.5em; }
+
 div.sidebar {
   background: var(--color-sidebarbg);
   padding: 1rem 1.25rem;
