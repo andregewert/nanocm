@@ -788,10 +788,13 @@ img.banner {
 img.thumb {
   display: block;
   height: auto;
-  max-width: 100%; }
+  max-width: 100%;
+  width: 100%; }
 
+/* Vorschaubild und Teaser-Text teilen sich die Textspalte */
 a.thumb {
   float: left;
+  width: calc((700px - 1rem) / 2);
   margin-right: 1rem;
   margin-top: 0.2rem;
   margin-bottom: 0.2rem; }
@@ -814,9 +817,12 @@ a.imglink {
     padding-bottom: 0 !important; } }
 
 @media screen and (max-width: 640px) {
-  /* Neben dem Vorschaubild genügend Platz für den Text lassen */
+  /* Vorschaubild über die volle Breite, der Text folgt darunter */
   a.thumb {
-    max-width: 40%; }
+    float: none;
+    margin: 0 0 1em 0;
+    max-width: none;
+    width: auto; }
   div.sidebar_left,
   div.sidebar_right {
     float: none;

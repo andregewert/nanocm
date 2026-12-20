@@ -927,10 +927,13 @@ img.thumb {
     display: block;
     height: auto;
     max-width: 100%;
+    width: 100%;
 }
 
+/* Vorschaubild und Teaser-Text teilen sich die Textspalte */
 a.thumb {
     float: left;
+    width: calc((#{$width-text} - 1rem) / 2);
     margin-right: 1rem;
     margin-top: 0.2rem;
     margin-bottom: 0.2rem;
@@ -965,9 +968,12 @@ a.imglink {
 }
 
 @media screen and (max-width: 640px) {
-    /* Neben dem Vorschaubild genügend Platz für den Text lassen */
+    /* Vorschaubild über die volle Breite, der Text folgt darunter */
     a.thumb {
-        max-width: 40%;
+        float: none;
+        margin: 0 0 1em 0;
+        max-width: none;
+        width: auto;
     }
 
     div.sidebar_left,
